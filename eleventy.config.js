@@ -49,6 +49,8 @@ export default function (eleventyConfig) {
     }
   });
 
+  eleventyConfig.addFilter("jsonLd", value => JSON.stringify(value).replace(/</g, "\\u003c"));
+
   // 현재 페이지 언어 ("ko" | "en")
   eleventyConfig.addFilter("pageLang", function (page) {
     return langOf(page || this.page);
