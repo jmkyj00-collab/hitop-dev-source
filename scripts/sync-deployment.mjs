@@ -10,7 +10,7 @@ if (source === target || target.startsWith(source + path.sep) || source.startsWi
 // support/ 는 현재 없는 페이지지만, 이전 배포 manifest에 남은 파일을 검증·정리하려면 허용 목록에 있어야 한다
 const PAGE = /^(?:en\/)?(?:index\.html|delivery\.html|products-(?:bridge|deck|nonslip)\.html|about\/(?:history\/|certifications\/)?index\.html|support\/(?:notice|inquiry)\/index\.html)$/;
 const ASSET = /^(?:css|js|images)\/.+$/;
-const allowed = p => (PAGE.test(p) || ASSET.test(p)) && !p.split('/').some(s => s === '..' || s.startsWith('.'));
+const allowed = p => (p === 'robots.txt' || PAGE.test(p) || ASSET.test(p)) && !p.split('/').some(s => s === '..' || s.startsWith('.'));
 async function files(root, prefix = '') {
   const result = [];
   for (const entry of await readdir(path.join(root, prefix), { withFileTypes: true })) {
