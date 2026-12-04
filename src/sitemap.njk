@@ -1,0 +1,20 @@
+---
+permalink: sitemap.xml
+eleventyExcludeFromCollections: true
+---
+{#- 페이지네이션은 첫 언어(ko)만 컬렉션에 들어가므로, 국문 주소에서 언어별 주소를 만들어 모두 적는다 -#}
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+{%- for item in collections.all %}
+  {%- if item.url and (item.url.endsWith(".html") or item.url.endsWith("/")) %}
+  {%- for current in locales %}
+  <url>
+    <loc>{{ site.url }}{{ item.url | altLangUrl(current) }}</loc>
+    {%- for language in locales %}
+    <xhtml:link rel="alternate" hreflang="{{ language }}" href="{{ site.url }}{{ item.url | altLangUrl(language) }}"/>
+    {%- endfor %}
+  </url>
+  {%- endfor %}
+  {%- endif %}
+{%- endfor %}
+</urlset>

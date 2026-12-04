@@ -1,0 +1,9 @@
+# 가비아(Apache) 서버 설정 — 모든 접속을 https://hitop.kr 한 주소로 모은다.
+# http:// 와 www. 로 들어오면 같은 경로의 https://hitop.kr 로 301 이동한다.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTP_HOST} ^(www\.)?hitop\.kr$ [NC]
+  RewriteCond %{HTTPS} !=on [OR]
+  RewriteCond %{HTTP_HOST} ^www\. [NC]
+  RewriteRule ^ https://hitop.kr%{REQUEST_URI} [R=301,L]
+</IfModule>

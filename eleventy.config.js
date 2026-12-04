@@ -32,6 +32,9 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("images");
   eleventyConfig.addPassthroughCopy({ "src/js": "js" });
   eleventyConfig.addPassthroughCopy({ "src/robots.txt": "robots.txt" });
+  // 루트에 있어야 하는 파일: 파비콘, 가비아(Apache) 서버 설정
+  eleventyConfig.addPassthroughCopy({ "src/static/favicon.ico": "favicon.ico" });
+  eleventyConfig.addPassthroughCopy({ "src/static/.htaccess": ".htaccess" });
 
   // 템플릿/데이터가 바뀌면 브라우저 리로드
   eleventyConfig.addWatchTarget("src/css/");
